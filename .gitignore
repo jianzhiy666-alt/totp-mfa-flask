@@ -8,6 +8,8 @@
 !totp_mfa_app/**
 !tests/
 !tests/**
+!presentation_assets/
+!presentation_assets/**
 
 __pycache__/
 *.pyc

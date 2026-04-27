@@ -1,3 +1,4 @@
 Flask==3.0.3
 qrcode[pil]==7.4.2
 pytest==8.3.2
+python-pptx==1.0.2

@@ -473,12 +473,129 @@ dd {
   margin: 2rem 0 1rem;
 }
 
-.codes-grid code {
-  padding: 0.8rem;
+.codes-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 2rem 0 -1rem;
+}
+
+.code-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.75rem;
   border-radius: 0.35rem;
   background: #eff6ff;
+}
+
+.codes-grid code {
+  flex: 1;
   font-size: 1rem;
   text-align: center;
+}
+
+.copy-code {
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  color: var(--accent-dark);
+  background: #ffffff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.activity-section {
+  width: min(70rem, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 6rem);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.section-heading .button {
+  justify-self: start;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  margin-bottom: 0.4rem;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.event-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.event-list.large {
+  gap: 0.95rem;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+}
+
+.event-row strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.event-row p,
+.event-row small {
+  margin: 0;
+  color: var(--muted);
+}
+
+.event-row time {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-align: right;
+}
+
+.event-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.35rem rgba(37, 99, 235, 0.12);
+}
+
+.event-dot.password_failed,
+.event-dot.totp_failed,
+.event-dot.login_locked {
+  background: var(--warning);
+  box-shadow: 0 0 0 0.35rem rgba(220, 38, 38, 0.12);
+}
+
+.event-dot.totp_success,
+.event-dot.recovery_code_used,
+.event-dot.account_created {
+  background: var(--success);
+  box-shadow: 0 0 0 0.35rem rgba(15, 138, 95, 0.12);
+}
+
+.security-log-page {
+  padding-top: clamp(3rem, 8vw, 6rem);
 }
 
 .checkpoint-body {
@@ -790,6 +907,15 @@ dd {
 
   .codes-grid {
     grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .event-row {
+    grid-template-columns: 1fr;
+  }
+
+  .event-row time {
+    text-align: left;
   }
 
   .checkpoint-shell {

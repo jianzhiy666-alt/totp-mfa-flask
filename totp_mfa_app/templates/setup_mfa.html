@@ -5,7 +5,7 @@
   <div class="auth-intro">
     <p class="eyebrow">Step 2</p>
     <h1>Scan the QR code</h1>
-    <p>Open Google Authenticator, add a new account for {{ user["username"] }}, scan this QR code, then enter the current 6-digit code.</p>
+    <p>Open Google Authenticator, add a new account for {{ user["email"] }}, scan this QR code, then enter the current 6-digit code.</p>
   </div>
   <div class="qr-panel">
     <img class="qr" src="{{ url_for('qr_code') }}" alt="QR code for authenticator setup">

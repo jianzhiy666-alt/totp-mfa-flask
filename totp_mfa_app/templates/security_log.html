@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Security Log{% endblock %}
+{% block content %}
+<section class="activity-section security-log-page">
+  <div class="section-heading">
+    <p class="eyebrow">Audit trail</p>
+    <h1>Security Log</h1>
+    <p>Recent account security events for {{ user["email"] }}.</p>
+  </div>
+
+  <div class="event-list large">
+    {% for event in events %}
+      <div class="event-row">
+        <span class="event-dot {{ event['event_type'] }}"></span>
+        <div>
+          <strong>{{ event["event_type"].replace("_", " ").title() }}</strong>
+          <p>{{ event["details"] or "Security event recorded." }}</p>
+          <small>{{ event["ip_address"] or "local" }}</small>
+        </div>
+        <time>{{ event["created_at"] }}</time>
+      </div>
+    {% else %}
+      <p class="empty-note">No security events recorded yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

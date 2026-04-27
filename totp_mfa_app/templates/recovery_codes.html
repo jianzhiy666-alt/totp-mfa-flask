@@ -9,9 +9,15 @@
   </div>
 
   {% if codes %}
+    <div class="codes-toolbar">
+      <button class="button secondary" type="button" data-copy-all>Copy all codes</button>
+    </div>
     <div class="codes-grid">
       {% for code in codes %}
-        <code>{{ code }}</code>
+        <div class="code-item">
+          <code>{{ code }}</code>
+          <button type="button" class="copy-code" data-copy="{{ code }}" aria-label="Copy recovery code">Copy</button>
+        </div>
       {% endfor %}
     </div>
   {% else %}

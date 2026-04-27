@@ -16,6 +16,7 @@
         {% if user and session.get("user_id") and request.endpoint != "index" %}
           <a href="{{ url_for('dashboard') }}">Dashboard</a>
           <a href="{{ url_for('recovery_codes') }}">Recovery Codes</a>
+          <a href="{{ url_for('security_log') }}">Security Log</a>
           <form action="{{ url_for('logout') }}" method="post">
             <button class="link-button" type="submit">Log out</button>
           </form>

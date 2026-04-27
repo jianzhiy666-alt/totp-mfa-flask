@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
-<section class="dashboard">
-  <div>
+<section class="dashboard dashboard-overview">
+  <div class="dashboard-copy">
     <p class="eyebrow">Authenticated session</p>
     <h1>Welcome back</h1>
-    <p>{{ user["username"] }} passed password authentication and TOTP verification.</p>
+    <p>{{ user["email"] }} passed password authentication and TOTP verification.</p>
   </div>
   <dl class="status-list">
     <div>
@@ -24,6 +24,32 @@
       <dt>Unused recovery codes</dt>
       <dd>{{ remaining }}</dd>
     </div>
+    <div>
+      <dt>Last verified login</dt>
+      <dd>{{ last_login["created_at"] if last_login else "Current session" }}</dd>
+    </div>
   </dl>
+</section>
+
+<section class="activity-section">
+  <div class="section-heading">
+    <p class="eyebrow">Security monitoring</p>
+    <h2>Recent security events</h2>
+    <a class="button secondary" href="{{ url_for('security_log') }}">View full log</a>
+  </div>
+  <div class="event-list">
+    {% for event in recent_events %}
+      <div class="event-row">
+        <span class="event-dot {{ event['event_type'] }}"></span>
+        <div>
+          <strong>{{ event["event_type"].replace("_", " ").title() }}</strong>
+          <p>{{ event["details"] or "Security event recorded." }}</p>
+        </div>
+        <time>{{ event["created_at"] }}</time>
+      </div>
+    {% else %}
+      <p class="empty-note">No security events recorded yet.</p>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}
