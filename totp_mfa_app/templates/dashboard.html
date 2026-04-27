@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <div>
+    <p class="eyebrow">Authenticated session</p>
+    <h1>Welcome back</h1>
+    <p>{{ user["username"] }} passed password authentication and TOTP verification.</p>
+  </div>
+  <dl class="status-list">
+    <div>
+      <dt>MFA status</dt>
+      <dd>Enabled</dd>
+    </div>
+    <div>
+      <dt>TOTP period</dt>
+      <dd>30 seconds</dd>
+    </div>
+    <div>
+      <dt>Time drift window</dt>
+      <dd>±1 step</dd>
+    </div>
+    <div>
+      <dt>Unused recovery codes</dt>
+      <dd>{{ remaining }}</dd>
+    </div>
+  </dl>
+</section>
+{% endblock %}

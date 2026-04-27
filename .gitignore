@@ -1,0 +1,13 @@
+*
+
+!.gitignore
+!README.md
+!requirements.txt
+!pytest.ini
+!totp_mfa_app/
+!totp_mfa_app/**
+!tests/
+!tests/**
+
+__pycache__/
+*.pyc

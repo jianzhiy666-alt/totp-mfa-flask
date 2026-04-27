@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <p class="eyebrow">Password check</p>
+    <h1>Log in with email</h1>
+    <p>Your email and password unlock the first gate. A valid TOTP code is required before the dashboard opens.</p>
+  </div>
+  <form class="auth-form" method="post" data-transition="checkpoint">
+    <label>
+      Email address
+      <input name="email" type="email" autocomplete="email" placeholder="student@example.com" required>
+    </label>
+    <label>
+      Password
+      <input name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+    </label>
+    <button class="button primary full" type="submit">Continue to MFA</button>
+  </form>
+</section>
+{% endblock %}

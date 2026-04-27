@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Recovery codes{% endblock %}
+{% block content %}
+<section class="codes-page">
+  <div class="auth-intro">
+    <p class="eyebrow">Account recovery</p>
+    <h1>Recovery codes</h1>
+    <p>Each code can be used once instead of a TOTP code. Save new codes when they are shown because only hashed versions are stored.</p>
+  </div>
+
+  {% if codes %}
+    <div class="codes-grid">
+      {% for code in codes %}
+        <code>{{ code }}</code>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-note">Recovery codes are hidden after this screen. Generate a fresh set if you need new ones.</p>
+  {% endif %}
+
+  <form method="post">
+    <button class="button secondary" type="submit">Generate new codes</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Set up MFA{% endblock %}
+{% block content %}
+<section class="setup-layout">
+  <div class="auth-intro">
+    <p class="eyebrow">Step 2</p>
+    <h1>Scan the QR code</h1>
+    <p>Open Google Authenticator, add a new account for {{ user["username"] }}, scan this QR code, then enter the current 6-digit code.</p>
+  </div>
+  <div class="qr-panel">
+    <img class="qr" src="{{ url_for('qr_code') }}" alt="QR code for authenticator setup">
+    <form class="auth-form compact" method="post">
+      <label>
+        6-digit authenticator code
+        <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      </label>
+      <button class="button primary full" type="submit">Enable MFA</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

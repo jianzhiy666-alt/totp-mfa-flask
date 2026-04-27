@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <p class="eyebrow">Step 1</p>
+    <h1>Create your account</h1>
+    <p>Use an email address for the primary identity. The password is stored as a secure hash, then MFA is enrolled on the next screen.</p>
+  </div>
+  <form class="auth-form" method="post">
+    <label>
+      Email address
+      <input name="email" type="email" autocomplete="email" placeholder="student@example.com" required>
+    </label>
+    <label>
+      Password
+      <input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+    </label>
+    <button class="button primary full" type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}

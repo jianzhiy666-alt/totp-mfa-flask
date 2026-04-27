@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Multi-Factor Authentication System{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">CPS3498 Security Project</p>
+    <h1>Multi-Factor Authentication System from Scratch Using TOTP</h1>
+    <p class="hero-text">
+      A working Flask application that protects password login with Google Authenticator compatible one-time codes.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('login') }}">Log in</a>
+      <a class="button secondary" href="{{ url_for('register') }}">Create account</a>
+    </div>
+  </div>
+  <div class="totp-stage" aria-hidden="true">
+    <div class="phone">
+      <div class="phone-speaker"></div>
+      <div class="app-label">Authenticator</div>
+      <div class="otp-code">493 812</div>
+      <div class="timer"><span></span></div>
+      <div class="account-line"></div>
+      <div class="account-line short"></div>
+    </div>
+    <div class="signal-ring one"></div>
+    <div class="signal-ring two"></div>
+  </div>
+</section>
+
+<section class="workflow">
+  <h2>What the demo proves</h2>
+  <div class="steps">
+    <div>
+      <span>01</span>
+      <strong>Password first</strong>
+      <p>User passwords are hashed before they are stored in SQLite.</p>
+    </div>
+    <div>
+      <span>02</span>
+      <strong>TOTP second</strong>
+      <p>Each account gets a secret key and a 6-digit code every 30 seconds.</p>
+    </div>
+    <div>
+      <span>03</span>
+      <strong>Recovery ready</strong>
+      <p>Backup codes provide controlled access recovery if the phone is unavailable.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

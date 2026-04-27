@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Verify MFA{% endblock %}
+{% block body_class %}checkpoint-body{% endblock %}
+{% block content %}
+<section class="checkpoint-shell">
+  <div class="checkpoint-copy">
+    <p class="eyebrow checkpoint-eyebrow">Security checkpoint</p>
+    <h1>One more proof before access</h1>
+    <p>
+      Password accepted. This separate MFA checkpoint now verifies the time-based code from your authenticator app.
+    </p>
+
+    <div class="checkpoint-steps" aria-label="Authentication progress">
+      <div class="complete">
+        <span></span>
+        Password
+      </div>
+      <div class="active">
+        <span></span>
+        TOTP
+      </div>
+      <div>
+        <span></span>
+        Access
+      </div>
+    </div>
+  </div>
+
+  <div class="checkpoint-card">
+    <div class="scanner">
+      <div class="scan-line"></div>
+      <div class="scanner-core">TOTP</div>
+    </div>
+
+    <form class="verify-form" method="post">
+      <label class="code-label">
+        <span>Authenticator code</span>
+        <input class="otp-input" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" autofocus>
+      </label>
+
+      <p class="checkpoint-note">
+        Valid for 30 seconds. The server accepts ±1 window to handle small clock drift.
+      </p>
+
+      <details class="recovery-drawer">
+        <summary>Use a recovery code instead</summary>
+        <label>
+          Recovery code
+          <input name="recovery_code" autocomplete="off" placeholder="abcd1234-ef567890">
+        </label>
+      </details>
+
+      <button class="button verify-button full" type="submit">Unlock account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
